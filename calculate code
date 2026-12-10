@@ -1,0 +1,55 @@
+while True:
+    user_input = input("Новое вычисление. Чтобы продолжить введите 'продолжить', для выхода введите 'выход': ")
+    if user_input.lower() == 'выход':
+        print("Программа завершена.")
+        break 
+    elif user_input.lower() != 'продолжить':
+        print("Вы ввели что-то не то. Давайте попробуем снова.")
+        continue 
+
+    try:
+        num = float(input("Введите первое число: "))
+    except ValueError:
+        print("Ошибка: нужно ввести число!")
+        continue
+
+    action = input("Выберите действие (+, -, /, *, a): ")
+    
+    if action == "a":
+        if num < 0:
+            print("Ошибка: нельзя извлечь квадратный корень из отрицательного числа.")
+            continue
+        else:
+            s = num**0.5
+            print(f"Ответ: {s}")
+            break
+            
+    else:
+        try:
+            const = float(input("Введите второе число: "))
+        except ValueError:
+            print("Ошибка: нужно ввести число!")
+            continue
+
+        if action == "*":
+            s = num * const
+            print(f"Ответ: {s}")
+            break
+        elif action == "/":
+            if const == 0:
+                print("Ошибка: делить на ноль нельзя!")
+                continue
+            else:
+                s = num / const
+                print(f"Ответ: {s}")
+                break
+        elif action == "+":
+            s = num + const
+            print(f"Ответ: {s}")
+            break
+        elif action == "-":
+            s = num - const
+            print(f"Ответ: {s}")
+            break
+        else:
+            print("Неизвестное действие. Попробуйте снова.")
